@@ -9,7 +9,7 @@ BUILDDIR = build
 
 # Compilation related variables
 TOOLCHAIN = arm-none-eabi-
-CFLAGS ?= -mcpu=cortex-m0plus -Os -g
+CFLAGS ?= -mcpu=cortex-m0plus -Og -g
 LDFLAGS ?= -T link.ld -nostdlib
 
 # Utilities path
@@ -24,7 +24,7 @@ $(BUILDDIR)/$(COMPCRC).out : $(COMPCRC).cpp
 	g++ -I $(UTILS) $(COMPCRC).cpp -o $(BUILDDIR)/$(COMPCRC).out
 
 $(BUILDDIR)/$(BOOT2).bin: $(BOOT2).c $(BUILDDIR)/$(COMPCRC).out 
-	$(TOOLCHAIN)gcc $(CFLAGS) $(LDFLAGS) -fPIC $(BOOT2).c -o $(BUILDDIR)/$(BOOT2)_temp.elf
+	$(TOOLCHAIN)gcc $(CFLAGS) $(LDFLAGS) $(BOOT2).c -o $(BUILDDIR)/$(BOOT2)_temp.elf
 	$(TOOLCHAIN)objcopy -j .boot2 -O binary $(BUILDDIR)/$(BOOT2)_temp.elf $(BUILDDIR)/$(BOOT2)_temp.bin
 	./$(BUILDDIR)/$(COMPCRC).out $(BUILDDIR)/$(BOOT2)_temp.bin 
 	$(TOOLCHAIN)objcopy --update-section .crc=$(BUILDDIR)/crc.bin $(BUILDDIR)/$(BOOT2)_temp.elf $(BUILDDIR)/$(BOOT2).elf

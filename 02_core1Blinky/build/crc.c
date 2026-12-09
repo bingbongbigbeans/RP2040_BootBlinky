@@ -1,0 +1,1 @@
+__attribute__((section(".crc"))) const unsigned char crc[4] = {0x20, 0x20, 0xba, 0xda};
