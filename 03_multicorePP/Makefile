@@ -38,3 +38,10 @@ copyUF2: $(BUILDDIR)/$(BOOT2).uf2
 
 clean:
 	rm -rf $(BUILDDIR) $(BOOT2).uf2
+
+
+debug: makeDir $(BUILDDIR)/$(BOOT2).uf2
+	screen -dmS blinky
+	screen -X -S blinky screen openocd -f openocd.cfg -c "program $(BUILDDIR)/$(BOOT2).elf verify"
+	screen -X -S blinky -p 0 screen gdb -x debug.gdb $(BUILDDIR)/$(BOOT2).elf
+	screen -r -S blinky
